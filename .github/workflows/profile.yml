@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: 3D city with stats
-        run: python3 scripts/city.py ${{ github.repository_owner }} profile/city-3d.svg --accent "#d7ff3c"
+        run: python3 scripts/city.py ${{ github.repository_owner }} profile/city-3d.svg --accent "#39ff6a"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Contribution snake
-        run: python3 scripts/snake.py ${{ github.repository_owner }} profile/snake.svg --accent "#d7ff3c"
+        run: python3 scripts/snake.py ${{ github.repository_owner }} profile/snake.svg --accent "#39ff6a"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

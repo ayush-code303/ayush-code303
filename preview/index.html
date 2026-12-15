@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ayush-code303 · GitHub Profile Preview</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #0d1117;
+      --bar: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --btn-bg: #21262d;
+      --btn-hover: #30363d;
+      --accent: #39ff6a;
+    }
+    [data-theme="light"] {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --bar: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --btn-bg: #ffffff;
+      --btn-hover: #f3f4f6;
+      --accent: #0969da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .brand code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover { background: var(--btn-hover); }
+    button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px 56px;
+    }
+    .readme-card {
+      width: 100%;
+      max-width: 896px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: max-width 0.22s ease, background 0.18s ease;
+    }
+    .readme-card.mobile {
+      max-width: 390px;
+    }
+    .readme-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .readme-body {
+      padding: 24px;
+    }
+    .readme-card.mobile .readme-body {
+      padding: 12px;
+    }
+    .readme-body p {
+      margin: 0 0 12px;
+      line-height: 0;
+    }
+    .readme-body p:last-child {
+      margin-bottom: 0;
+    }
+    .readme-body a {
+      text-decoration: none;
+    }
+    .readme-body img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">
+      <span>ayush-code303</span>
+      <code>/ README.md</code>
+    </div>
+    <div class="controls">
+      <button id="btn-dark" class="active" type="button">Dark mode</button>
+      <button id="btn-light" type="button">Light mode</button>
+      <button id="btn-desktop" class="active" type="button">Desktop</button>
+      <button id="btn-mobile" type="button">Mobile</button>
+      <button id="btn-replay" type="button">Replay animations</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="card" class="readme-card" aria-label="GitHub profile README preview">
+      <div class="readme-header">
+        <span>ayush-code303 / README.md</span>
+        <span id="width-label">896px · GitHub profile view</span>
+      </div>
+      <article id="readme" class="readme-body"></article>
+    </section>
+  </main>
+
+  <script>
+    const readmeEl = document.getElementById('readme');
+    const cardEl = document.getElementById('card');
+    const widthLabel = document.getElementById('width-label');
+    const btnDark = document.getElementById('btn-dark');
+    const btnLight = document.getElementById('btn-light');
+    const btnDesktop = document.getElementById('btn-desktop');
+    const btnMobile = document.getElementById('btn-mobile');
+    const btnReplay = document.getElementById('btn-replay');
+
+    async function loadReadme(bust = Date.now()) {
+      const res = await fetch(`/README.md?v=${bust}`, { cache: 'no-store' });
+      const html = await res.text();
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+
+      // Sanitize and wire relative SVG assets with cache-busting so SMIL animations restart cleanly
+      doc.querySelectorAll('script, iframe, object, embed').forEach((el) => el.remove());
+      doc.querySelectorAll('a').forEach((a) => {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+      });
+      doc.querySelectorAll('img').forEach((img) => {
+        const src = img.getAttribute('src') || '';
+        if (src && !src.startsWith('http://') && !src.startsWith('https://') && !src.startsWith('data:')) {
+          img.setAttribute('src', `/${src.replace(/^\/+/, '')}?v=${bust}`);
+        }
+      });
+
+      readmeEl.replaceChildren(...doc.body.childNodes);
+    }
+
+    btnDark.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      btnDark.classList.add('active');
+      btnLight.classList.remove('active');
+    });
+
+    btnLight.addEventListener('click', () => {
+      document.documentElement.setAttribute('data-theme', 'light');
+      btnLight.classList.add('active');
+      btnDark.classList.remove('active');
+    });
+
+    btnDesktop.addEventListener('click', () => {
+      cardEl.classList.remove('mobile');
+      widthLabel.textContent = '896px · GitHub profile view';
+      btnDesktop.classList.add('active');
+      btnMobile.classList.remove('active');
+    });
+
+    btnMobile.addEventListener('click', () => {
+      cardEl.classList.add('mobile');
+      widthLabel.textContent = '390px · Mobile view';
+      btnMobile.classList.add('active');
+      btnDesktop.classList.remove('active');
+    });
+
+    btnReplay.addEventListener('click', () => {
+      loadReadme(Date.now());
+    });
+
+    loadReadme();
+  </script>
+</body>
+</html>

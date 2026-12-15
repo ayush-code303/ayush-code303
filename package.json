@@ -1,0 +1,12 @@
+{
+  "name": "ayush-code303-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live GitHub profile README preview for ayush-code303",
+  "scripts": {
+    "dev": "node preview/server.mjs",
+    "start": "node preview/server.mjs",
+    "build": "node preview/verify.mjs",
+    "lint": "node --check preview/server.mjs && node --check preview/verify.mjs"
+  }
+}
