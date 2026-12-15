@@ -1,0 +1,88 @@
+{
+  "username": "ayush-code303",
+  "name": "Ayush Varshney",
+  "accent": "#d7ff3c",
+  "roles": [
+    "B.Tech CS Student",
+    "Full-Stack & Backend Dev",
+    "AI & Web3 Builder"
+  ],
+  "chips": [
+    "@ayush-code303",
+    "learning by building"
+  ],
+  "headlines": [
+    "Turning ideas into working software systems.",
+    "Building full-stack apps, APIs, AI agents & Web3.",
+    "Learn the fundamentals, build real, break & improve."
+  ],
+  "about": "I'm Ayush, a B.Tech Computer Science student focused on practical software engineering. I build projects across full-stack web development, backend systems, AI integrations, blockchain experiments, and Linux developer workflows.",
+  "now": "DSA, backend architecture, REST APIs & system design fundamentals.",
+  "links": [
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/ayush-varshney2007",
+      "url": "https://www.linkedin.com/in/ayush-varshney2007/"
+    },
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "handle": "@ayush-code303",
+      "url": "https://github.com/ayush-code303"
+    },
+    {
+      "kind": "discord",
+      "label": "Discord",
+      "handle": "Connect on Discord",
+      "url": "https://discordapp.com/users/1110850804535017564"
+    },
+    {
+      "kind": "email",
+      "label": "Email",
+      "handle": "ayushvarshney3000",
+      "url": "mailto:ayushvarshney3000@gmail.com"
+    }
+  ],
+  "work_subtitle": "projects I built",
+  "projects": [
+    {
+      "repo": "Hostel-Management-System",
+      "description": "Full-stack hostel platform for student records, rooms, fees, attendance and RBAC.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    },
+    {
+      "repo": "SIH2025_HydroSnap_Team-GrayCode",
+      "description": "SIH 2025 river water-level monitor with geofencing, QR verification, OpenCV and OCR.",
+      "language": "TypeScript",
+      "language_color": "#3178c6"
+    },
+    {
+      "repo": "Axiom-AiAgent",
+      "description": "Conversational AI agent backend with Gemini API to summarize and verify claims.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    },
+    {
+      "repo": "CertiProof-web3",
+      "description": "Decentralized certificate validation using Solidity smart contracts, IPFS and React.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    }
+  ],
+  "tools": [
+    "ts",
+    "js",
+    "py",
+    "cpp",
+    "react",
+    "nodejs",
+    "express",
+    "mongodb",
+    "postgres",
+    "docker",
+    "linux",
+    "git"
+  ]
+}
